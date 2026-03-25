@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Moto Bliss — We Sell Dreams</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --red: #D72B2B;
+    --black: #0D0D0D;
+    --white: #FFFFFF;
+    --offwhite: #F7F7F5;
+    --gray: #888;
+    --light: #EFEFED;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-sub: 'Barlow Condensed', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    animation: slideDown .5s ease both;
+  }
+
+  @keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--black);
+    line-height: 1;
+  }
+
+  .nav-logo span { color: var(--red); }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--font-sub);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 9px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: background .2s;
+  }
+
+  .nav-cta:hover { background: #b52020; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 20px 52px;
+    position: relative;
+    overflow: hidden;
+    background: var(--offwhite);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 80% 30%, rgba(215,43,43,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 10% 90%, rgba(0,0,0,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-ticker {
+    position: absolute;
+    top: 80px;
+    left: 0; right: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: .045;
+    pointer-events: none;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 18s linear infinite;
+    font-family: var(--font-display);
+    font-size: clamp(72px, 18vw, 160px);
+    letter-spacing: 4px;
+    color: var(--black);
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--font-sub);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 50px;
+    width: fit-content;
+    margin-bottom: 20px;
+    animation: fadeUp .6s .2s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--white);
+    border-radius: 50%;
+    animation: pulse 1.5s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: .4; transform: scale(1.3); }
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 20vw, 120px);
+    line-height: .92;
+    letter-spacing: 2px;
+    color: var(--black);
+    animation: fadeUp .6s .35s ease both;
+  }
+
+  .hero-title .accent { color: var(--red); }
+
+  .hero-sub {
+    font-family: var(--font-sub);
+    font-weight: 600;
+    font-size: clamp(16px, 4.5vw, 22px);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 12px;
+    animation: fadeUp .6s .5s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+    animation: fadeUp .6s .65s ease both;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    flex: 1;
+    min-width: 140px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-sub);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px 24px;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: transform .2s, background .2s;
+  }
+
+  .btn-primary:hover { background: var(--red); transform: translateY(-2px); }
+
+  .btn-secondary {
+    flex: 1;
+    min-width: 140px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--black);
+    font-family: var(--font-sub);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px 24px;
+    border-radius: 14px;
+    border: 2px solid rgba(0,0,0,0.12);
+    text-decoration: none;
+    transition: transform .2s, border-color .2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--black); transform: translateY(-2px); }
+
+  .hero-bike-icon {
+    font-size: 80px;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-60%);
+    opacity: .12;
+    pointer-events: none;
+    animation: bikeFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes bikeFloat {
+    0%,100% { transform: translateY(-60%); }
+    50%      { transform: translateY(-64%); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--black);
+    color: var(--white);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    padding: 28px 16px;
+  }
+
+  .stat-item {
+    padding: 8px 0;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    animation: fadeUp .6s ease both;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 38px;
+    letter-spacing: 1px;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    padding: 0 20px;
+    margin-bottom: 28px;
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-sub);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 11vw, 64px);
+    letter-spacing: 1.5px;
+    line-height: .95;
+    color: var(--black);
+  }
+
+  /* ── CATEGORIES ── */
+  .categories {
+    padding: 60px 0 48px;
+    background: var(--white);
+  }
+
+  .cards-scroll {
+    display: flex;
+    gap: 14px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .cards-scroll::-webkit-scrollbar { display: none; }
+
+  .cat-card {
+    flex: 0 0 68vw;
+    max-width: 280px;
+    scroll-snap-align: start;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--offwhite);
+    position: relative;
+    aspect-ratio: 3/4;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 22px 20px;
+    transition: transform .25s;
+    text-decoration: none;
+    color: var(--black);
+  }
+
+  .cat-card:hover { transform: translateY(-4px); }
+
+  .cat-card .card-bg-icon {
+    position: absolute;
+    top: 16px; right: 16px;
+    font-size: 90px;
+    opacity: .1;
+    line-height: 1;
+  }
+
+  .cat-card.bikes { background: linear-gradient(145deg, #1a1a1a 0%, #2d2d2d 100%); color: var(--white); }
+  .cat-card.helmets { background: linear-gradient(145deg, #D72B2B 0%, #a01e1e 100%); color: var(--white); }
+  .cat-card.parts { background: linear-gradient(145deg, #F0EDE8 0%, #E0DDD8 100%); color: var(--black); }
+
+  .cat-label {
+    font-family: var(--font-sub);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: .6;
+    margin-bottom: 6px;
+  }
+
+  .cat-name {
+    font-family: var(--font-display);
+    font-size: 44px;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .cat-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    color: inherit;
+    font-size: 18px;
+    margin-top: 16px;
+    transition: background .2s;
+  }
+
+  .cat-card.parts .cat-arrow { background: rgba(0,0,0,0.1); }
+  .cat-card:hover .cat-arrow { background: rgba(255,255,255,0.35); }
+
+  /* ── WHY US ── */
+  .why-us {
+    padding: 60px 0 48px;
+    background: var(--offwhite);
+  }
+
+  .perks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0 20px;
+  }
+
+  .perk-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 22px 18px;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .perk-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.08); }
+
+  .perk-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .perk-title {
+    font-family: var(--font-sub);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: .3px;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+
+  .perk-desc {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  .perk-card.wide {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .perk-card.wide .perk-icon { font-size: 42px; margin-bottom: 0; flex-shrink: 0; }
+
+  /* ── TAGLINE BREAK ── */
+  .tagline-break {
+    background: var(--red);
+    color: var(--white);
+    padding: 44px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tagline-break::before {
+    content: '🏍️';
+    position: absolute;
+    font-size: 160px;
+    opacity: .06;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .tagline-quote {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 10vw, 56px);
+    letter-spacing: 2px;
+    line-height: 1.05;
+    position: relative;
+  }
+
+  .tagline-attr {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: .65;
+    margin-top: 14px;
+    position: relative;
+  }
+
+  /* ── LOCATION ── */
+  .location-section {
+    padding: 60px 20px 48px;
+    background: var(--white);
+  }
+
+  .map-card {
+    background: var(--offwhite);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .map-placeholder {
+    height: 180px;
+    background: linear-gradient(135deg, #e8e6e0 0%, #d8d5ce 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, transparent 19px, rgba(0,0,0,0.04) 20px, transparent 21px),
+      linear-gradient(0deg, transparent 19px, rgba(0,0,0,0.04) 20px, transparent 21px);
+    background-size: 20px 20px;
+  }
+
+  .map-pin {
+    font-size: 42px;
+    position: relative;
+    z-index: 1;
+    animation: pinBounce 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pinBounce {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+
+  .map-pin-label {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-sub);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--black);
+    opacity: .5;
+  }
+
+  .map-info {
+    padding: 22px 20px;
+  }
+
+  .map-address {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--black);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+
+  .map-address strong {
+    display: block;
+    font-family: var(--font-sub);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: .3px;
+    margin-bottom: 4px;
+  }
+
+  .directions-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-sub);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background .2s;
+  }
+
+  .directions-btn:hover { background: var(--red); }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    padding: 60px 20px 80px;
+    background: var(--offwhite);
+  }
+
+  .contact-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--black);
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .contact-card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.09); }
+
+  .contact-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .contact-icon.phone  { background: #EBF4FF; }
+  .contact-icon.wa     { background: #E8F8EF; }
+  .contact-icon.fb     { background: #EEF2FF; }
+  .contact-icon.loc    { background: #FFF4EC; }
+
+  .contact-label {
+    font-family: var(--font-sub);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 3px;
+  }
+
+  .contact-value {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--black);
+  }
+
+  .contact-arrow {
+    margin-left: auto;
+    font-size: 18px;
+    color: var(--gray);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 40px 20px 32px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 48px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  .footer-logo span { color: var(--red); }
+
+  .footer-tagline {
+    font-family: var(--font-sub);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 28px;
+  }
+
+  .footer-divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 20px;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  .footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .social-btn {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.07);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    text-decoration: none;
+    transition: background .2s;
+  }
+
+  .social-btn:hover { background: var(--red); }
+
+  /* ── FLOATING WA BUTTON ── */
+  .float-wa {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    z-index: 200;
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+    text-decoration: none;
+    animation: floatPop .5s 1s ease both, waBounce 3s 2s ease-in-out infinite;
+    transition: transform .2s;
+  }
+
+  .float-wa:hover { transform: scale(1.1); }
+
+  @keyframes floatPop {
+    from { opacity: 0; transform: scale(.5); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes waBounce {
+    0%,80%,100% { transform: scale(1); }
+    90%          { transform: scale(1.12); }
+  }
+
+  .float-wa-ring {
+    position: fixed;
+    bottom: 24px; right: 20px;
+    z-index: 199;
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    border: 2px solid #25D366;
+    animation: ring 2s 2.5s ease-out infinite;
+  }
+
+  @keyframes ring {
+    0%   { transform: scale(1);   opacity: .6; }
+    100% { transform: scale(1.8); opacity: 0;  }
+  }
+
+  /* ── INTERSECTION OBSERVER REVEALS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .55s ease, transform .55s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── HORIZONTAL SCROLL INDICATOR ── */
+  .scroll-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px 20px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gray);
+    letter-spacing: .5px;
+  }
+
+  .scroll-dots {
+    display: flex;
+    gap: 4px;
+  }
+
+  .scroll-dot {
+    width: 20px; height: 4px;
+    border-radius: 2px;
+    background: var(--black);
+    opacity: .2;
+  }
+
+  .scroll-dot:first-child { opacity: 1; }
+
+  /* ── OPEN BADGE ── */
+  .open-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #E8F8EF;
+    color: #1a8a4a;
+    font-family: var(--font-sub);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 50px;
+    margin-bottom: 18px;
+  }
+
+  .open-dot {
+    width: 6px; height: 6px;
+    background: #1a8a4a;
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MOTO<span>BLISS</span></div>
+  <a href="tel:+8801410008505" class="nav-cta">📞 Call Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ticker">
+    <span class="ticker-inner">MOTO BLISS · WE SELL DREAMS · GEAR UP · RIDE OUT · LIVE FREE · MOTO BLISS · WE SELL DREAMS · GEAR UP · RIDE OUT · LIVE FREE · </span>
+  </div>
+  <div class="hero-bike-icon">🏍️</div>
+  <div class="hero-badge">🟢 Always Open</div>
+  <h1 class="hero-title">WE<br>SELL<br><span class="accent">DREAMS.</span></h1>
+  <p class="hero-sub">Gear up · Ride out · Live free</p>
+  <div class="hero-actions">
+    <a href="https://wa.me/8801338886737" class="btn-primary">💬 WhatsApp Us</a>
+    <a href="#contact" class="btn-secondary">📍 Find Us</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item reveal">
+    <div class="stat-num">2.4K</div>
+    <div class="stat-label">Followers</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Categories</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">Always Open</div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">What we offer</p>
+    <h2 class="section-title">SHOP<br>BY<br>CATEGORY</h2>
+  </div>
+  <div class="cards-scroll">
+    <a href="https://wa.me/8801338886737?text=Hi, I'm interested in motorbikes" class="cat-card bikes">
+      <div class="card-bg-icon">🏍️</div>
+      <div class="cat-label">For riders</div>
+      <div class="cat-name">MOTOR<br>BIKES</div>
+      <div class="cat-arrow">→</div>
+    </a>
+    <a href="https://wa.me/8801338886737?text=Hi, I'm looking for helmets" class="cat-card helmets">
+      <div class="card-bg-icon">⛑️</div>
+      <div class="cat-label">Stay safe</div>
+      <div class="cat-name">HEL<br>METS</div>
+      <div class="cat-arrow">→</div>
+    </a>
+    <a href="https://wa.me/8801338886737?text=Hi, I need bike parts" class="cat-card parts">
+      <div class="card-bg-icon">⚙️</div>
+      <div class="cat-label">Keep rolling</div>
+      <div class="cat-name">PARTS<br>&amp; GEAR</div>
+      <div class="cat-arrow">→</div>
+    </a>
+  </div>
+  <div class="scroll-hint">
+    <span>Swipe to explore</span>
+    <div class="scroll-dots">
+      <div class="scroll-dot"></div>
+      <div class="scroll-dot"></div>
+      <div class="scroll-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">Why choose us</p>
+    <h2 class="section-title">RIDE<br>WITH<br>TRUST</h2>
+  </div>
+  <div class="perks-grid">
+    <div class="perk-card reveal">
+      <span class="perk-icon">🤝</span>
+      <div class="perk-title">Buy & Sell</div>
+      <p class="perk-desc">Trade in your old bike, upgrade to your dream ride.</p>
+    </div>
+    <div class="perk-card reveal">
+      <span class="perk-icon">🔄</span>
+      <div class="perk-title">Exchange</div>
+      <p class="perk-desc">Fair exchange deals for all bike models.</p>
+    </div>
+    <div class="perk-card reveal">
+      <span class="perk-icon">✅</span>
+      <div class="perk-title">Verified</div>
+      <p class="perk-desc">All bikes thoroughly checked before listing.</p>
+    </div>
+    <div class="perk-card reveal">
+      <span class="perk-icon">💰</span>
+      <div class="perk-title">Best Price</div>
+      <p class="perk-desc">Competitive market pricing, no hidden costs.</p>
+    </div>
+    <div class="perk-card wide reveal">
+      <span class="perk-icon">📍</span>
+      <div>
+        <div class="perk-title">Easy to Find</div>
+        <p class="perk-desc">Located right at Kazipara Metro Rail Station, Mirpur — easy access from anywhere in Dhaka.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAGLINE BREAK -->
+<div class="tagline-break">
+  <div class="tagline-quote reveal">"GEAR UP,<br>RIDE OUT,<br>LIVE FREE."</div>
+  <p class="tagline-attr reveal">— Moto Bliss, Dhaka</p>
+</div>
+
+<!-- LOCATION -->
+<section class="location-section" id="contact">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">Visit us</p>
+    <h2 class="section-title">FIND<br>OUR<br>STORE</h2>
+  </div>
+  <div class="map-card reveal">
+    <div class="map-placeholder">
+      <div class="map-pin">📍</div>
+      <div class="map-pin-label">Kazipara, Mirpur, Dhaka</div>
+    </div>
+    <div class="map-info">
+      <div class="open-badge"><div class="open-dot"></div> Always Open</div>
+      <div class="map-address">
+        <strong>Moto Bliss</strong>
+        1241/1, Kazipara (Metro Rail Station)<br>Mirpur, Dhaka-1216, Bangladesh
+      </div>
+      <a href="https://maps.google.com/?q=Kazipara+Metro+Station+Mirpur+Dhaka" target="_blank" class="directions-btn">🗺️ Get Directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">Get in touch</p>
+    <h2 class="section-title">CONTACT<br>US</h2>
+  </div>
+  <div class="contact-cards">
+    <a href="tel:+8801410008505" class="contact-card reveal">
+      <div class="contact-icon phone">📞</div>
+      <div>
+        <div class="contact-label">Call us</div>
+        <div class="contact-value">+880 1410-008505</div>
+      </div>
+      <span class="contact-arrow">›</span>
+    </a>
+    <a href="https://wa.me/8801338886737" class="contact-card reveal">
+      <div class="contact-icon wa">💬</div>
+      <div>
+        <div class="contact-label">WhatsApp</div>
+        <div class="contact-value">+880 1338-886737</div>
+      </div>
+      <span class="contact-arrow">›</span>
+    </a>
+    <a href="https://www.facebook.com/MotoBliss" target="_blank" class="contact-card reveal">
+      <div class="contact-icon fb">📘</div>
+      <div>
+        <div class="contact-label">Facebook</div>
+        <div class="contact-value">Moto Bliss</div>
+      </div>
+      <span class="contact-arrow">›</span>
+    </a>
+    <a href="https://maps.google.com/?q=Kazipara+Metro+Station+Mirpur+Dhaka" target="_blank" class="contact-card reveal">
+      <div class="contact-icon loc">📍</div>
+      <div>
+        <div class="contact-label">Location</div>
+        <div class="contact-value">Kazipara, Mirpur, Dhaka-1216</div>
+      </div>
+      <span class="contact-arrow">›</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MOTO<span>BLISS</span></div>
+  <div class="footer-tagline">Buy · Sell · Exchange</div>
+  <div class="footer-social">
+    <a href="https://www.facebook.com/MotoBliss" class="social-btn" target="_blank">📘</a>
+    <a href="https://wa.me/8801338886737" class="social-btn">💬</a>
+    <a href="tel:+8801410008505" class="social-btn">📞</a>
+  </div>
+  <hr class="footer-divider" />
+  <p class="footer-copy">© 2025 Moto Bliss, Dhaka, Bangladesh. All rights reserved.</p>
+</footer>
+
+<!-- FLOATING WA -->
+<div class="float-wa-ring"></div>
+<a href="https://wa.me/8801338886737" class="float-wa" title="Chat on WhatsApp">💬</a>
+
+<script>
+  // Intersection Observer for reveal animations
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Scroll dot indicator for cards
+  const scroll = document.querySelector('.cards-scroll');
+  const dots = document.querySelectorAll('.scroll-dot');
+  if (scroll) {
+    scroll.addEventListener('scroll', () => {
+      const idx = Math.round(scroll.scrollLeft / (scroll.scrollWidth / dots.length));
+      dots.forEach((d, i) => d.style.opacity = i === idx ? '1' : '0.2');
+    });
+  }
+</script>
+</body>
+</html>
